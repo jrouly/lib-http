@@ -1,7 +1,7 @@
 {
   "name": "@jrouly.io/lib-http",
   "description": "Micro HTTP interceptor library in TypeScript.",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "author": "jrouly",
   "license": "Apache-2.0",
   "type": "module",
