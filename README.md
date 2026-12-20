@@ -10,9 +10,17 @@ npm i @jrouly.io/lib-http
 
 ## Usage
 
-```typescript
-const handler: Handler = async (req, res) => ...;
+### Generic HTTP server
 
+```typescript
+import {
+    type Handler,
+    type Interceptor,
+    loggingInterceptor,
+    runServer,
+} from "@jrouly.io/lib-http";
+
+const handler: Handler = async (req, res) => ...;
 const interceptors: Interceptor[] = [loggingInterceptor];
 
 runServer({
@@ -23,11 +31,31 @@ runServer({
 });
 ```
 
+### Scaleway serverless function
+
+```typescript
+import {
+  type FunctionHandler,
+  startDebugScalewayServer,
+} from "@jrouly.io/lib-http";
+
+export const handler: FunctionHandler = async (event, context, callback) => {
+  return {
+    statusCode: 200,
+    body: JSON.stringify(event, context),
+    headers: {},
+  };
+};
+
+// Requires @scaleway/serverless-functions dev dependency.
+await startDebugScalewayServer(handler, import.meta.url);
+```
+
 ## Building
 
 Bump version in `package.json` before publishing.
 
 ```shell
-npm run pack # prepare package locally
-npm run publish # publish to npmjs
+npm pack # prepare package locally
+npm publish # publish to npmjs
 ```
