@@ -28,7 +28,9 @@
     "prepare": "husky || true",
     "format": "npm run format:prettier && npm run format:eslint",
     "format:prettier": "prettier --write --ignore-unknown .",
-    "format:eslint": "eslint"
+    "format:eslint": "eslint",
+    "clean": "rm -rf dist jrouly.io-lib-http-*.tgz",
+    "postpublish": "npm run clean"
   },
   "devDependencies": {
     "@eslint/js": "^10",
