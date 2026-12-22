@@ -31,6 +31,14 @@ runServer({
 });
 ```
 
+#### Express middleware
+
+```typescript
+import {type Interceptor, adaptExpressMiddleware} from "@jrouly.io/lib-http";
+
+const interceptor: Interceptor = adaptExpressMiddleware(...);
+```
+
 ### Scaleway serverless function
 
 ```typescript
